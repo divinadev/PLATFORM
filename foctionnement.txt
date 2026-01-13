@@ -1,0 +1,34 @@
+Voici une description complète du fonctionnement de l'application Finance Analytics Platform (V1.3) :
+
+1. Architecture du Système
+L'application est structurée de manière modulaire pour garantir la maintenabilité et la précision :
+
+app.py
+ : Le chef d'orchestre. Il gère l'interface utilisateur (Streamlit), les interactions et la mise en page dynamique.
+utils/data_fetcher.py
+ : Le module d'approvisionnement. Il gère la connexion aux API (Binance pour la crypto, Yahoo Finance pour les actions/indices) et le nettoyage des données (OHLC).
+utils/financial_calculations.py
+ : Le moteur mathématique. C'est ici que sont calculés les indicateurs avec une précision de niveau institutionnel.
+assets/style.css
+ : Le module esthétique. Il définit l'identité visuelle "Bloomberg Terminal" avec la charte Émeraude/Or.
+2. Flux de Données (Data Flow)
+Sélection : Tu choisis ta source (Binance, Yahoo ou CSV) et ton actif dans la barre latérale.
+Récupération : L'app interroge les serveurs distants pour obtenir l'historique des prix.
+Normalisation : Les données sont uniformisées (toutes les colonnes en minuscules, gestion des colonnes complexes de Yahoo Finance).
+Calcul Instantané : Dès que les données arrivent, l'app calcule tous les indicateurs techniques choisis (RSI, MACD, etc.) en une fraction de seconde.
+3. Les Algorithmes de Précision (Le "Cœur")
+Contrairement à des calculs basiques, nous utilisons les standards de l'industrie :
+
+RSI (Relative Strength Index) : Utilise la méthode de lissage de Wilder. Plutôt qu'une simple moyenne, elle donne plus de poids aux gains/pertes récents pour éviter les faux signaux dans les marchés volatils.
+Volatilité Annualisée : Calculée avec un écart-type d'échantillon (ddof=1). Cela permet d'avoir une estimation statistiquement plus juste (non biaisée) du risque sur une année de trading (252 jours).
+Backtesting : Le système simule une stratégie (ex: croisement de moyennes mobiles) sur tout l'historique chargé pour te donner le rendement théorique et l'évolution du capital.
+4. Interface & Visualisation
+Graphiques Dynamiques : Propulsés par Plotly, ils sont interactifs (zoom, survol pour voir les prix exacts).
+Thématisation Premium : Injection dynamique de variables CSS pour basculer entre un Mode Clair (élégant) et un Mode Sombre (type salle de trading) sans recharger la page.
+Iconographie Pro : Intégration de FontAwesome 6 pour remplacer les emojis par des icônes vectorielles sobres et précises.
+5. Comment l'utiliser au quotidien ?
+Configure : Choisis ton actif (ex: BTCUSDT ou AAPL) et ta période.
+Analyse : Regarde les indicateurs techniques. Si le RSI est sous 30, l'actif est potentiellement survendu ; s'il est au-dessus de 70, il est suracheté.
+Vérifie : Utilise le graphique de "Signaux de trading" pour voir où la stratégie aurait acheté (triangle vert) ou vendu (triangle rouge).
+Exporte : Télécharge les données propres en CSV pour tes propres dossiers.
+C'est un outil complet qui allie la rigueur mathématique à une expérience utilisateur haut de gamme. 💎📉

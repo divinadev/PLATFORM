@@ -1,0 +1,18 @@
+# Dépendances de la Plateforme d'Analyse Financière
+
+# Framework web
+streamlit>=1.28.0
+
+# Manipulation de données
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Visualisation
+plotly>=5.17.0
+
+# Récupération de données financières
+yfinance>=0.2.28
+requests>=2.31.0
+
+# Calculs statistiques
+scipy>=1.11.0
